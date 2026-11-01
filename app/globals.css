@@ -966,7 +966,8 @@ h1 {
 }
 
 .footer-brand-logo,
-.footer-partner-logo {
+.footer-partner-logo,
+.footer-malaika-logo {
   height: auto;
   border-radius: 0;
   background: transparent;
@@ -979,7 +980,24 @@ h1 {
 }
 
 .footer-partner-logo {
-  width: 185px;
+  width: 150px;
+}
+
+.footer-partner-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.footer-malaika-logo {
+  width: 160px;
+  max-width: 100%;
+}
+
+.footer-partner-list .footer-logo-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 6px;
 }
 
 .footer-about {

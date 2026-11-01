@@ -25,21 +25,42 @@ export async function SiteFooter() {
             />
           </Link>
 
-          <Link
-            className="footer-logo-link"
-            href={settings.partnerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit Qurative"
-          >
-            <img
-              className="footer-partner-logo"
-              src={settings.partnerLogo}
-              width={600}
-              height={400}
-              alt="Qurative"
-            />
-          </Link>
+          <div className="footer-partners">
+            <p className="footer-label">Our partners</p>
+            <div className="footer-partner-list">
+              <Link
+                className="footer-logo-link"
+                href={settings.partnerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Qurative"
+              >
+                <img
+                  className="footer-partner-logo"
+                  src={settings.partnerLogo}
+                  width={600}
+                  height={400}
+                  alt="Qurative"
+                />
+              </Link>
+              <Link
+                className="footer-logo-link"
+                href="https://malaikastudios.rotsi.co.ke"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Malaika Studios"
+              >
+                <img
+                  className="footer-malaika-logo"
+                  src="/images/malaika-full-logo.svg"
+                  width={515}
+                  height={170}
+                  alt="Malaika Studios"
+                  loading="lazy"
+                />
+              </Link>
+            </div>
+          </div>
         </div>
 
         <div className="footer-about">
