@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { businessId } from "@/lib/businessSchema";
 
 export function SeoLandingPage({ page }) {
   const jsonLd = {
@@ -14,12 +15,7 @@ export function SeoLandingPage({ page }) {
           "@type": "Place",
           name,
         })),
-        provider: {
-          "@type": "LocalBusiness",
-          name: "The Neighbourhood Cocktails",
-          url: "https://www.neighbourhoodcocktails.com",
-          areaServed: "Nairobi, Kenya",
-        },
+        provider: { "@id": businessId },
         url: `https://www.neighbourhoodcocktails.com/${page.slug}`,
       },
       {

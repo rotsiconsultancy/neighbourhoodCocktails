@@ -2,6 +2,11 @@ import { getCocktails, getServices } from "@/sanity/lib/content";
 import { seoLandingPages } from "@/lib/seoLandingPages";
 import { isCanonicalServiceRoute } from "@/lib/serviceUrls";
 
+// Only report a lastmod Google can trust: the CMS edit date, never "now".
+function lastModified(updatedAt) {
+  return updatedAt ? { lastModified: new Date(updatedAt) } : {};
+}
+
 export default async function sitemap() {
   const [servicesData, cocktailsData] = await Promise.all([
     getServices(),
@@ -18,28 +23,26 @@ export default async function sitemap() {
     { url: `${baseUrl}/gallery`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/faq`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/feedback`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${baseUrl}/privacy`, changeFrequency: "yearly", priority: 0.3 },
-  ].map((route) => ({ ...route, lastModified: new Date() }));
+  ];
 
   const serviceRoutes = servicesData
     .filter((service) => isCanonicalServiceRoute(service.id))
     .map((service) => ({
       url: `${baseUrl}/services/${service.id}`,
-      lastModified: new Date(),
+      ...lastModified(service._updatedAt),
       changeFrequency: "monthly",
       priority: 0.75,
     }));
 
   const cocktailRoutes = cocktailsData.map((c) => ({
     url: `${baseUrl}/cocktails/${c.id}`,
-    lastModified: new Date(),
+    ...lastModified(c._updatedAt),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const seoRoutes = seoLandingPages.map((page) => ({
     url: `${baseUrl}/${page.slug}`,
-    lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.85,
   }));

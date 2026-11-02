@@ -6,6 +6,7 @@ import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 import { getSiteSettings } from "@/sanity/lib/content";
 import Script from "next/script";
+import { getBusinessSchema } from "@/lib/businessSchema";
 
 const baseMetadata = {
   metadataBase: new URL("https://www.neighbourhoodcocktails.com"),
@@ -46,6 +47,7 @@ export async function generateMetadata() {
 
 export default async function RootLayout({ children }) {
   const isDraft = (await draftMode()).isEnabled;
+  const settings = await getSiteSettings();
   return (
     <html lang="en">
       <head>
@@ -67,6 +69,12 @@ export default async function RootLayout({ children }) {
         ></Script>
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getBusinessSchema(settings)),
+          }}
+        />
         <MetaPixel />
         {children}
         <FloatingWhatsApp />

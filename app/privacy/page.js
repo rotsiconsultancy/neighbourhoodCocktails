@@ -8,6 +8,7 @@ export const metadata = {
   description:
     "How The Neighbourhood Cocktails collects, uses, shares, and protects personal data.",
   alternates: { canonical: "/privacy" },
+  robots: { index: false, follow: true },
 };
 
 export default function PrivacyPage() {

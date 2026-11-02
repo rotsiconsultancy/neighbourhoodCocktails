@@ -15,39 +15,12 @@ export const metadata = {
 const locationMapUrl =
   "https://www.google.com/maps/search/?api=1&query=Hackhouse+Africa%2C+124+Manyani+East+Road%2C+Nairobi";
 
-const locationSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "The Neighbourhood Cocktails",
-  url: "https://www.neighbourhoodcocktails.com",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "124 Manyani East Road",
-    addressLocality: "Nairobi",
-    addressCountry: "KE",
-  },
-  location: {
-    "@type": "Place",
-    name: "Hackhouse Africa",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "124 Manyani East Road",
-      addressLocality: "Nairobi",
-      addressCountry: "KE",
-    },
-  },
-};
-
 export default async function BookingPage() {
   const pageData = await getHomePage();
   return (
     <>
       <SiteHeader />
       <main className="booking-page">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(locationSchema) }}
-        />
         <section className="booking-hero">
           <p className="eyebrow">Booking request</p>
           <div className="subtle-calculator-banner">
