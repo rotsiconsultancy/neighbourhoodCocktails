@@ -227,6 +227,17 @@ export function CocktailDetailClient({ cocktail, related }) {
               Request a Quote
             </Link>
           </div>
+          <p>
+            {cocktail.type === "non-alcoholic" ? (
+              <Link href="/mocktail-bar-events-nairobi">
+                Serve this at your event with our mocktail bar hire in Nairobi
+              </Link>
+            ) : (
+              <Link href="/cocktail-bar-hire-nairobi">
+                Serve this at your event with cocktail bar hire in Nairobi
+              </Link>
+            )}
+          </p>
         </div>
       </section>
     </main>

@@ -5,8 +5,8 @@ import { CustomerFeedbackCarousel } from "@/components/CustomerFeedbackCarousel"
 import { getHomePage, getTestimonials } from "@/sanity/lib/content";
 
 export const metadata = {
-  title: "Mobile Bar Hire & Cocktail Catering in Nairobi",
-  description: "Mobile bar hire and cocktail catering in Westlands, Kilimani, Lavington, and across Nairobi for weddings, corporate events, private parties, mocktail service, and cocktail masterclasses.",
+  title: { absolute: "Mobile Bar Hire Nairobi | The Neighbourhood Cocktails" },
+  description: "Mobile bar hire across Nairobi: bartenders, signature cocktails, mocktails and full bar setup for weddings, corporate events and parties. Quote in 24 hours.",
   alternates: { canonical: "/" }
 };
 

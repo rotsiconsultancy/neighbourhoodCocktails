@@ -1,12 +1,12 @@
 import { SeoLandingPage } from "@/components/SeoLandingPage";
-import { getSeoLandingPage } from "@/lib/seoLandingPages";
+import {
+  getSeoLandingMetadata,
+  getSeoLandingPage,
+} from "@/lib/seoLandingPages";
 
-const page = getSeoLandingPage("event-drinks-packages");
-export const metadata = {
-  title: page.metaTitle,
-  description: page.description,
-  alternates: { canonical: "/event-drinks-packages" },
-};
+const slug = "event-drinks-packages";
+export const metadata = getSeoLandingMetadata(slug);
+
 export default function Page() {
-  return <SeoLandingPage page={page} />;
+  return <SeoLandingPage page={getSeoLandingPage(slug)} />;
 }

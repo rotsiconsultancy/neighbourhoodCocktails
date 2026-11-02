@@ -5,6 +5,22 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { getService, getServices } from "@/sanity/lib/content";
 import { getServiceUrl, isCanonicalServiceRoute } from "@/lib/serviceUrls";
 
+// Point each service at the landing page that targets its search terms.
+const landingPages = {
+  weddings: {
+    href: "/wedding-mobile-bar-nairobi",
+    label: "Planning a wedding? See wedding bar hire in Nairobi",
+  },
+  corporate: {
+    href: "/corporate-cocktail-catering-nairobi",
+    label: "See corporate cocktail catering in Nairobi",
+  },
+  private: {
+    href: "/private-party-bartenders-nairobi",
+    label: "See private party bartenders in Nairobi",
+  },
+};
+
 export async function generateStaticParams() {
   const servicesData = await getServices();
   return servicesData.map((s) => ({ slug: s.id }));
@@ -186,6 +202,13 @@ export default async function ServicePage({ params }) {
                 Browse Our Cocktails
               </Link>
             </div>
+            {landingPages[slug] ? (
+              <p>
+                <Link href={landingPages[slug].href}>
+                  {landingPages[slug].label}
+                </Link>
+              </p>
+            ) : null}
           </div>
         </section>
       </main>

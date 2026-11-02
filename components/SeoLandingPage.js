@@ -2,6 +2,31 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { businessId } from "@/lib/businessSchema";
+import { seoLandingPages } from "@/lib/seoLandingPages";
+
+const relatedLabels = {
+  "/booking": "Request a quote",
+  "/calculator": "Estimate your drinks cost",
+  "/cocktails": "Browse our cocktail menu",
+  "/faq": "Booking FAQs",
+  "/gallery": "See our event gallery",
+  "/services": "All bar services",
+  "/services/weddings": "Signature wedding service",
+  "/services/corporate": "Corporate event service",
+  "/services/private": "Private dinners & parties",
+  "/cocktails/hibiscus-ginger-zero": "Hibiscus & Ginger Zero mocktail",
+  "/cocktails/bramble-zero": "Bramble Zero mocktail",
+};
+
+// Descriptive anchor text helps Google understand the page being linked to.
+function relatedLabel(href) {
+  const landing = seoLandingPages.find((page) => `/${page.slug}` === href);
+  return (
+    landing?.title ||
+    relatedLabels[href] ||
+    `Explore ${href.split("/").filter(Boolean).pop()}`
+  );
+}
 
 export function SeoLandingPage({ page }) {
   const jsonLd = {
@@ -102,7 +127,7 @@ export function SeoLandingPage({ page }) {
             </Link>
             {page.related.map((href) => (
               <Link href={href} className="btn" key={href}>
-                Explore {href.split("/").filter(Boolean).pop()}
+                {relatedLabel(href)}
               </Link>
             ))}
           </div>

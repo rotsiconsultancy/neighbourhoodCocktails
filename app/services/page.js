@@ -3,11 +3,14 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getServices, getServicesPage } from "@/sanity/lib/content";
 import { getServiceUrl } from "@/lib/serviceUrls";
+import { seoLandingPages } from "@/lib/seoLandingPages";
 
 export const metadata = {
-  title: "Mobile Bar Hire for Events in Nairobi",
+  title: {
+    absolute: "Cocktail Catering Services Nairobi | Neighbourhood Cocktails",
+  },
   description:
-    "Explore mobile bar catering for weddings, corporate activations, private parties, and mixology classes across Westlands, Kilimani, Lavington, and Nairobi.",
+    "Cocktail, mocktail and drinks catering in Nairobi for weddings, corporate events, private parties and masterclasses. Compare services and get a quote in 24 hours.",
   alternates: { canonical: "/services" },
 };
 
@@ -146,6 +149,24 @@ export default async function ServicesPage() {
               }}
             />
           </div>
+        </section>
+
+        {/* Service hub: route visitors (and Google) to the dedicated pages */}
+        <section
+          className="section seo-content-section"
+          aria-label="Find the right bar service"
+        >
+          <div className="section-header">
+            <p className="eyebrow">Find the right service</p>
+            <h2>Bar hire and cocktail catering by event</h2>
+          </div>
+          <ul className="seo-bullet-list">
+            {seoLandingPages.map((page) => (
+              <li key={page.slug}>
+                <Link href={`/${page.slug}`}>{page.title}</Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <SiteFooter />

@@ -88,7 +88,10 @@ export async function SiteFooter() {
             <Link href="/mobile-bar-hire-westlands-kilimani">
               Westlands &amp; Kilimani mobile bar
             </Link>
-            <Link href="/wedding-mobile-bar-nairobi">Wedding mobile bar</Link>
+            <Link href="/cocktail-bar-hire-nairobi">
+              Cocktail bar hire Nairobi
+            </Link>
+            <Link href="/wedding-mobile-bar-nairobi">Wedding bar hire</Link>
             <Link href="/corporate-cocktail-catering-nairobi">
               Corporate cocktail catering
             </Link>
@@ -98,9 +101,7 @@ export async function SiteFooter() {
             <Link href="/cocktail-masterclass-nairobi">
               Cocktail masterclasses
             </Link>
-            <Link href="/mocktail-bar-events-nairobi">
-              Mocktail bar for events
-            </Link>
+            <Link href="/mocktail-bar-events-nairobi">Mocktail bar hire</Link>
             <Link href="/brand-activation-bar-service">
               Brand activation bar service
             </Link>
