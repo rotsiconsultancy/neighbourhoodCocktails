@@ -11,3 +11,6 @@ node_modules/
 .next/
 out/
 legacy/
+# Local analysis artifacts
+graphify-out/
+*-Performance-on-Search-*.xlsx
