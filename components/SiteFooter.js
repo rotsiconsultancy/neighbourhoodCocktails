@@ -45,7 +45,7 @@ export async function SiteFooter() {
               </Link>
               <Link
                 className="footer-logo-link"
-                href="https://malaikastudios.rotsi.co.ke"
+                href="https://malaikastudios.co.ke"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Malaika Studios"
@@ -160,7 +160,7 @@ export async function SiteFooter() {
         <p>
           Built by{" "}
           <Link
-            href="https://malaikastudios.rotsi.co.ke"
+            href="https://malaikastudios.co.ke"
             target="_blank"
             rel="noopener noreferrer"
           >
