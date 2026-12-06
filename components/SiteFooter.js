@@ -45,10 +45,8 @@ export async function SiteFooter() {
               </Link>
               <Link
                 className="footer-logo-link"
-                href="https://malaikastudios.co.ke"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Malaika Studios"
+                href="/credits"
+                aria-label="Malaika Studios, site credits"
               >
                 <img
                   className="footer-malaika-logo"
@@ -155,18 +153,18 @@ export async function SiteFooter() {
         </p>
         <p className="footer-legal-links">
           <Link href="/privacy">Privacy notice</Link>
+          <Link href="/credits">Credits</Link>
           <PrivacyChoicesButton />
         </p>
         <p>
-          Built by{" "}
-          <Link
-            href="https://malaikastudios.co.ke"
+          Site by{" "}
+          <a
+            href="https://malaikastudios.co.ke/?utm_source=neighbourhoodcocktails.com&utm_medium=referral&utm_campaign=site-credit"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
           >
             Malaika Studios
-          </Link>
-          .
+          </a>
         </p>
       </div>
     </footer>

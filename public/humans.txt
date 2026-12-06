@@ -1,0 +1,13 @@
+/* TEAM */
+  Design & development: Malaika Studios
+  Site: https://malaikastudios.co.ke
+
+/* CLIENT */
+  The Neighbourhood Cocktails
+  Site: https://www.neighbourhoodcocktails.com
+
+/* SITE */
+  Last update: 2026/12/06
+  Language: English
+  Standards: HTML5, CSS3, JSON-LD
+  Components: Next.js, React, Sanity

@@ -4729,3 +4729,7 @@ h1 {
     flex-wrap: wrap;
   }
 }
+
+.credits-layout {
+  grid-template-columns: minmax(0, 760px);
+}

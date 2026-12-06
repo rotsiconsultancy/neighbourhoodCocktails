@@ -1,3 +1,4 @@
+// Designed & built by Malaika Studios — https://malaikastudios.co.ke
 import "./globals.css";
 import { ConsentManager } from "@/components/ConsentManager";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -6,10 +7,12 @@ import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 import { getSiteSettings } from "@/sanity/lib/content";
 import Script from "next/script";
-import { getBusinessSchema } from "@/lib/businessSchema";
+import { getBusinessSchema, getWebSiteSchema } from "@/lib/businessSchema";
 
 const baseMetadata = {
   metadataBase: new URL("https://www.neighbourhoodcocktails.com"),
+  authors: [{ name: "The Neighbourhood Cocktails" }],
+  other: { designer: "Malaika Studios, https://malaikastudios.co.ke" },
   title: {
     default: "The Neighbourhood Cocktails",
     template: "%s | The Neighbourhood Cocktails",
@@ -51,6 +54,13 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              "<!-- Designed & built by Malaika Studios — https://malaikastudios.co.ke -->",
+          }}
+        />
+        <link rel="author" href="/humans.txt" />
         {/* Google Analytics GA4 */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-N6QD75E8H4"
@@ -73,6 +83,12 @@ export default async function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(getBusinessSchema(settings)),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getWebSiteSchema()),
           }}
         />
         <MetaPixel />
